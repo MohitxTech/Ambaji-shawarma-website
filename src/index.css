@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-charcoal-950 text-cream-100 font-sans antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    @apply bg-ember-500 text-charcoal-950;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-ember-500 to-ember-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-ember-900/30 transition-all duration-300 hover:from-ember-400 hover:to-ember-500 hover:shadow-ember-500/40 active:scale-95;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-500/30 bg-white/5 px-7 py-3.5 text-sm font-semibold text-cream-100 backdrop-blur-sm transition-all duration-300 hover:border-ember-400 hover:bg-ember-500/10 hover:text-ember-300 active:scale-95;
+  }
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-ember-400;
+  }
+  .heading-xl {
+    @apply font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+  .heading-lg {
+    @apply font-display text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl;
+  }
+  .heading-md {
+    @apply font-display text-2xl font-semibold leading-tight sm:text-3xl;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #161614;
+}
+::-webkit-scrollbar-thumb {
+  background: #34342f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c2410c;
+}
+
+/* Shimmer text */
+.shimmer-text {
+  background: linear-gradient(110deg, #fbbf24 35%, #fde68a 50%, #fbbf24 65%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
